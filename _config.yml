@@ -1,4 +1,12 @@
-# GitHub Pages uses Jekyll to collect these Markdown reviews at build time.
+# BLOODARCHIVE: generate a permanent page for every review.
+url: "https://bloodisrage.github.io"
 collections:
   reviews:
-    output: false
+    output: true
+    permalink: /reviews/:name/
+defaults:
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: review
