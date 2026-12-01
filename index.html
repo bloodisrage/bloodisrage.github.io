@@ -5,30 +5,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Blood Is Rage — independent film criticism, reviews and cinema worth talking about.">
-<meta name="theme-color" content="#151513">
-<title>Blood Is Rage — Film Journal</title>
+<meta name="description" content="BLOODARCHIVE — independent film criticism, reviews and cinema worth talking about.">
+<meta name="theme-color" content="#fdfdfc">
+<title>BLOODARCHIVE — Film Journal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23161616%27/%3E%3Cpath d=%27M17 14h16c9 0 14 5 14 12 0 4-2 7-6 9 5 2 8 6 8 11 0 8-6 13-16 13H17zm8 8v10h8c4 0 6-2 6-5s-2-5-6-5zm0 18v11h9c5 0 7-2 7-6 0-3-2-5-7-5z%27 fill=%27%23df4a50%27 transform=%27translate(0 -4)%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><div class="wrap">
-<div class="topline issue"><span><span class="accent">●</span> Independent film journal</span><span>Est. 2026 / Vol. 01</span></div>
-<div class="brand-row"><div><a class="brand" href="#home" aria-label="Blood Is Rage home">BLOOD<span>IS</span>RAGE<span>.</span></a><div class="brand-sub">Film criticism / No distractions</div></div><nav class="nav" aria-label="Main navigation"><a href="#home" data-nav="home">Home</a><a href="#reviews" data-nav="reviews">Reviews</a><a href="#about" data-nav="about">About</a><a class="search-link" href="#search" data-nav="search">Search <span aria-hidden="true">↗</span></a></nav></div>
+<header class="masthead"><div class="wrap brand-row">
+<a class="brand" href="#home" aria-label="BLOOD — home">BLOOD</a>
+<nav class="nav" aria-label="Main navigation"><a href="#about" data-nav="about">About</a></nav>
 </div></header>
 <main class="wrap" id="main" tabindex="-1">
 <div id="home-view">
-<section id="feature-section"><div class="intro"><h1>Cinema, under scrutiny.</h1><p>Personal thoughts on film. The good, the bad, and everything that refuses to leave your head.</p></div><div id="featured" class="featured"></div></section>
-<section id="archive" aria-labelledby="archive-title"><div class="section-head"><div><div class="eyebrow accent">01 / The archive</div><h2 id="archive-title">Latest reviews</h2></div><span class="eyebrow muted" id="total-count"></span></div>
-<div class="filters"><label><span class="filter-label muted">Search films</span><input id="search-input" type="search" placeholder="Title, director, genre…" autocomplete="off"></label><label><span class="filter-label muted">Genre</span><select id="genre-filter"><option value="all">All genres</option></select></label><label><span class="filter-label muted">Sort by</span><select id="sort-filter"><option value="newest">Recently posted</option><option value="highest">Highest rated</option><option value="oldest">Oldest posted</option><option value="title">Title A–Z</option></select></label></div>
-<div class="result-line"><span id="result-count" class="meta muted" aria-live="polite"></span><button id="reset-filters" class="text-button hidden">Clear filters</button></div><div id="review-grid" class="review-grid"><div class="empty">Loading reviews…</div></div></section>
-<section class="about-strip"><div><span class="eyebrow accent">02 / A note from the editor</span><h2>For the love of film.</h2></div><div><p>A personal space for honest film criticism, from the overlooked to the iconic. No algorithms deciding what's worth watching. Just movies and the thoughts they leave behind.</p><a href="#about" class="text-button">More about this journal ↗</a></div></section>
+<section id="archive" aria-label="Movie reviews">
+<div class="filters" id="filter-panel"><label class="search-field"><span class="visually-hidden">Search films</span><input id="search-input" type="search" placeholder="Search films…" autocomplete="off"></label><details class="advanced-filters"><summary>Filter &amp; sort</summary><div class="filter-options"><label><span class="filter-label muted">Genre</span><select id="genre-filter"><option value="all">All genres</option></select></label><label><span class="filter-label muted">Sort by</span><select id="sort-filter"><option value="newest">Recently posted</option><option value="highest">Highest rated</option><option value="oldest">Oldest posted</option><option value="title">Title A–Z</option></select></label></div></details></div>
+<div class="result-line hidden" id="result-line"><span id="result-count" class="meta muted" aria-live="polite"></span><button id="reset-filters" class="text-button hidden">Clear filters</button></div><div id="review-grid" class="review-list"><div class="empty">Loading reviews…</div></div></section>
+
 </div>
 <article id="article-view" class="article hidden"></article>
-<section id="about-view" class="about-page hidden"><div class="eyebrow accent">About / The journal</div><h1>Blood Is Rage.</h1><p>An independent, personal film journal. A place for written reviews, reconsiderations, and the occasional obsession with a film that won't leave my head.</p><p>From monster movies and horror to everything in between, the aim is simple: write about cinema honestly, without pretending that taste is universal.</p><p id="about-sample-note" class="demo-note">This is a prototype. The publication name, about text, example reviews, ratings and original abstract cover graphics are placeholders and can all be changed.</p><a class="button secondary" href="#reviews">Explore the archive <span aria-hidden="true">↗</span></a></section>
+<section id="about-view" class="about-page hidden"><div class="eyebrow accent">About</div><h1>BLOODARCHIVE</h1><p>An independent, personal film journal. A place for written reviews, reconsiderations, and the occasional obsession with a film that won't leave my head.</p><p>From monster movies and horror to everything in between, the aim is simple: write about cinema honestly, without pretending that taste is universal.</p><p id="about-sample-note" class="demo-note">Some reviews and ratings are sample content for the website prototype.</p><a class="button secondary" href="#home">Browse reviews <span aria-hidden="true">→</span></a></section>
 <noscript><p>Please enable JavaScript to browse the review archive.</p></noscript>
 </main>
-<footer class="wrap footer"><span>© <span id="year"></span> Blood Is Rage</span><span>Independent film criticism</span><span id="sample-status">Prototype / Sample content</span></footer>
+<footer class="wrap footer"><span>© <span id="year"></span> BLOODARCHIVE</span><span>Independent film criticism</span><span id="sample-status">Sample content</span></footer>
 
 <!-- Jekyll automatically collects every Markdown file in _reviews. -->
 {% assign review_docs = site.reviews | sort: 'review_date' | reverse %}
