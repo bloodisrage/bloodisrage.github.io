@@ -1,10 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }} [{{ page.year | escape }}] — BLOODARCHIVE</title>
-{% if page.spoiler %}<meta name="description" content="A film review of {{ page.title | escape }} on BLOODARCHIVE. Contains spoilers.">{% else %}<meta name="description" content="{{ page.summary | default: page.title | escape }}">{% endif %}
+{% capture share_title %}{{ page.title }} [{{ page.year }}] — BLOODARCHIVE{% endcapture %}
+{% capture share_description %}{% if page.spoiler %}A film review of {{ page.title }} on BLOODARCHIVE. Contains spoilers.{% elsif page.summary and page.summary != '' %}{{ page.summary | strip_html | strip_newlines | truncate: 200 }}{% else %}An independent film review of {{ page.title }} on BLOODARCHIVE.{% endif %}{% endcapture %}
+{% assign share_image = '/assets/social-card.png' | absolute_url %}
+{% assign default_share_image = true %}
+{% unless page.spoiler %}{% if page.image and page.image != '' %}{% assign image_prefix = page.image | slice: 0, 7 %}{% assign image_https = page.image | slice: 0, 8 %}{% if image_prefix == 'images/' %}{% assign share_image = page.image | absolute_url %}{% assign default_share_image = false %}{% elsif image_https == 'https://' %}{% assign share_image = page.image %}{% assign default_share_image = false %}{% endif %}{% endif %}{% endunless %}
+<meta name="description" content="{{ share_description | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
-<meta property="og:title" content="{{ page.title | escape }} [{{ page.year | escape }}] — BLOODARCHIVE"><meta property="og:type" content="article"><meta property="og:url" content="{{ page.url | absolute_url | escape }}">
-{% unless page.spoiler %}<meta property="og:description" content="{{ page.summary | default: page.title | escape }}">{% endunless %}
+{% if page.sample %}<meta name="robots" content="noindex, follow">{% endif %}
+<meta property="og:site_name" content="BLOODARCHIVE">
+<meta property="og:title" content="{{ share_title | strip | escape }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+<meta property="og:description" content="{{ share_description | strip | escape }}">
+<meta property="og:image" content="{{ share_image | escape }}">
+{% if default_share_image %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOODARCHIVE — independent film criticism">{% else %}<meta property="og:image:alt" content="Cover for {{ page.title | escape }}">{% endif %}
+{% if page.review_date and page.review_date != '' %}<meta property="article:published_time" content="{{ page.review_date | date_to_xmlschema }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ share_title | strip | escape }}">
+<meta name="twitter:description" content="{{ share_description | strip | escape }}">
+<meta name="twitter:image" content="{{ share_image | escape }}">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url | escape }}" type="image/svg+xml">
 <script></script><style>
 /* BLOODARCHIVE 2.9 / simplified archive */
 :root{color-scheme:light;--bg:#fdfdfc;--ink:#151515;--muted:#686663;--line:#151515;--accent:#b52930;--mono:"Courier New",Courier,monospace;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
@@ -45,7 +63,7 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 {% if page.viewing_date and page.viewing_date != '' %}<p class="meta review-dates">Watched {{ page.viewing_date | date: '%b %d, %Y' }}</p>{% endif %}
 <div style="margin-top:14px"><span class="rating">{{ page.rating | escape }}<span> / 5</span></span></div>
 <nav class="review-history" id="history" aria-label="Review history" hidden></nav>
-{% if page.image and page.image != '' %}{% assign prefix = page.image | slice: 0, 8 %}{% if prefix == 'https://' %}<img class="article-cover" src="{{ page.image | escape }}" alt="Film cover">{% else %}{% assign localprefix = page.image | slice: 0, 7 %}{% if localprefix == 'images/' %}<img class="article-cover" src="{{ page.image | relative_url | escape }}" alt="Film cover">{% endif %}{% endif %}{% endif %}
+{% if page.image and page.image != '' %}{% assign prefix = page.image | slice: 0, 8 %}{% if prefix == 'https://' %}<img class="article-cover" src="{{ page.image | escape }}" decoding="async" alt="Cover for {{ page.title | escape }}">{% else %}{% assign localprefix = page.image | slice: 0, 7 %}{% if localprefix == 'images/' %}<img class="article-cover" src="{{ page.image | relative_url | escape }}" decoding="async" alt="Cover for {{ page.title | escape }}">{% endif %}{% endif %}{% endif %}
 {% if page.spoiler %}<details class="spoiler"><summary>Contains spoilers — reveal review</summary>{% endif %}
 <p class="lede">{{ page.summary | escape }}</p><div class="article-body">{{ content }}</div>
 {% if page.spoiler %}</details>{% endif %}
