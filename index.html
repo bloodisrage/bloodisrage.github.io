@@ -8,8 +8,22 @@
 <meta name="description" content="BLOODARCHIVE — independent film criticism, reviews and cinema worth talking about.">
 <meta name="theme-color" content="#101010">
 <title>BLOODARCHIVE — Film Journal</title>
+<link rel="canonical" href="{{ '/' | absolute_url | escape }}">
+<meta property="og:site_name" content="BLOODARCHIVE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BLOODARCHIVE — Film Journal">
+<meta property="og:description" content="Independent film criticism, reviews and personal film lists.">
+<meta property="og:url" content="{{ '/' | absolute_url | escape }}">
+<meta property="og:image" content="{{ '/assets/social-card.png' | absolute_url | escape }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BLOODARCHIVE — independent film criticism">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BLOODARCHIVE — Film Journal">
+<meta name="twitter:description" content="Independent film criticism, reviews and personal film lists.">
+<meta name="twitter:image" content="{{ '/assets/social-card.png' | absolute_url | escape }}">
+
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23161616%27/%3E%3Cpath d=%27M17 14h16c9 0 14 5 14 12 0 4-2 7-6 9 5 2 8 6 8 11 0 8-6 13-16 13H17zm8 8v10h8c4 0 6-2 6-5s-2-5-6-5zm0 18v11h9c5 0 7-2 7-6 0-3-2-5-7-5z%27 fill=%27%23df4a50%27 transform=%27translate(0 -4)%27/%3E%3C/svg%3E">
-<!-- BLOODARCHIVE 3.0: bundled to prevent mixed cached versions. -->
+<!-- BLOODARCHIVE 3.5: launch preparation -->
 <script>if(!location.hash || ['#entry','#menu'].includes(location.hash))document.documentElement.classList.add('entry-active');</script>
 <style>
 /* BLOODARCHIVE 2.9 / simplified archive */
@@ -43,6 +57,7 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 
 :root[data-theme=dark]{--bg:#101010;--ink:#e9e6e0;--muted:#aaa6a1;--line:#595551;--accent:#df5057}.entrance{background:var(--bg);color:var(--accent)}.brand{color:var(--accent)}.lists-page{max-width:680px;margin:35px auto 72px;text-align:center}.lists-page h1{font:700 20px/1.4 var(--mono);text-transform:uppercase;overflow-wrap:anywhere}.lists-page .description{white-space:pre-wrap;color:var(--muted);font:15px/1.6 var(--mono);margin:18px auto 32px;overflow-wrap:anywhere}.lists-page .title-list{gap:14px}.lists-page .title-list li{overflow-wrap:anywhere}.lists-page .title-list a,.lists-page .film-entry{font-size:clamp(16px,2.1vw,23px);text-transform:uppercase;line-height:1.35}.lists-page .list-number{font-size:14px;color:var(--muted);margin-right:12px}.lists-page .list-count{display:block;font-size:12px;color:var(--muted)}.lists-page .back-list{display:inline-block;margin-bottom:22px}.lists-page .unreviewed{font-size:11px;color:var(--muted);display:block}.lists-page a:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
+<noscript><style>.filters,.nav a:not([data-nav=home]){display:none}.entrance{display:none}</style></noscript>
 </head>
 <body>
 <section class="entrance" id="entrance" aria-label="BLOODARCHIVE entrance"><button type="button" id="enter-site" class="entrance-wordmark" aria-label="BLOOD — enter the archive">BLOOD</button></section>
@@ -56,15 +71,15 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 <div id="home-view">
 <section id="archive" aria-label="Movie reviews">
 <div class="filters" id="filter-panel"><label class="search-field"><span class="visually-hidden">Search films</span><input id="search-input" type="search" placeholder="Search films…" autocomplete="off"></label><details class="advanced-filters"><summary>Filter &amp; sort</summary><div class="filter-options"><label><span class="filter-label muted">Genre</span><select id="genre-filter"><option value="all">All genres</option></select></label><label><span class="filter-label muted">Sort by</span><select id="sort-filter"><option value="newest">Recently posted</option><option value="highest">Highest rated</option><option value="lowest">Lowest rated</option><option value="oldest">Oldest posted</option><option value="title">Title A–Z</option></select></label></div></details></div>
-<div class="result-line hidden" id="result-line"><span id="result-count" class="meta muted" aria-live="polite"></span><button id="reset-filters" class="text-button hidden">Clear filters</button></div><div id="review-grid" class="review-list"><div class="empty">Loading reviews…</div></div></section>
+<div class="result-line hidden" id="result-line"><span id="result-count" class="meta muted" aria-live="polite"></span><button id="reset-filters" class="text-button hidden">Clear filters</button></div><div id="review-grid" class="review-list">{% assign archive_reviews = site.reviews | sort: 'review_date' | reverse %}{% if archive_reviews.size > 0 %}<ul class="title-list">{% for r in archive_reviews %}<li><a href="{{ r.url | relative_url | escape }}">{{ r.title | escape }} <span class="release-year">[{{ r.year | escape }}]</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">No reviews yet.</p>{% endif %}</div></section>
 
 </div>
 <article id="article-view" class="article hidden"></article>
 <section id="lists-view" class="lists-page hidden" aria-label="Custom film lists"><div id="lists-content" aria-live="polite"></div></section>
 <section id="about-view" class="about-page hidden"><div class="eyebrow accent">About</div><h1>BLOODARCHIVE</h1><p>An independent, personal film journal. A place for written reviews, reconsiderations, and the occasional obsession with a film that won't leave my head.</p><p>From monster movies and horror to everything in between, the aim is simple: write about cinema honestly, without pretending that taste is universal.</p><p id="about-sample-note" class="demo-note">Some reviews and ratings are sample content for the website prototype.</p><a class="button secondary" href="#home">Browse reviews <span aria-hidden="true">→</span></a></section>
-<noscript><p>Please enable JavaScript to browse the review archive.</p></noscript>
+<noscript><p>You can read reviews without JavaScript. Enable it for search, sorting and lists.</p></noscript>
 </main>
-<footer class="wrap footer"><span>© <span id="year"></span> BLOODARCHIVE</span><span>Independent film criticism</span><span id="sample-status">Sample content</span></footer>
+<footer class="wrap footer"><span>© <span id="year">{{ site.time | date: '%Y' }}</span> BLOODARCHIVE</span><span>Independent film criticism</span><span id="sample-status">Sample content</span></footer>
 </div>
 <script>
 (function(){
