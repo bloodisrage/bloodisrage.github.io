@@ -1,0 +1,24 @@
+{
+  "title": "test list",
+  "description": "test list desc",
+  "ranked": true,
+  "entries": [
+    {
+      "title": "Godzilla Minus One",
+      "year": 2023,
+      "film_id": "[\"godzilla minus one\",\"2023\"]"
+    },
+    {
+      "title": "Godzilla Raids Again",
+      "year": 1955,
+      "film_id": "[\"godzilla raids again\",\"1955\"]"
+    },
+    {
+      "title": "King Kong vs. Godzilla",
+      "year": 1962,
+      "film_id": "[\"king kong vs. godzilla\",\"1962\"]"
+    }
+  ],
+  "id": "bd3764d8-b1e3-4d13-a906-ab87cc3245db",
+  "updated": "2026-12-03T21:22:57.261Z"
+}
