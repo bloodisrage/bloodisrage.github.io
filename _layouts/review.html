@@ -72,7 +72,7 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 {% if page.rating != nil and page.rating != '' %}<div style="margin-top:14px"><span class="rating">{{ page.rating | escape }}<span> / 5</span></span></div>{% endif %}
 <nav class="review-history" id="history" aria-label="Review history" hidden></nav>
 {% if page.image and page.image != '' %}<figure class="review-cover">{% assign prefix = page.image | slice: 0, 8 %}{% if prefix == 'https://' %}<img class="article-cover" src="{{ page.image | escape }}" decoding="async" alt="{{ page.image_alt | default: page.title | escape }}">{% else %}{% assign localprefix = page.image | slice: 0, 7 %}{% if localprefix == 'images/' %}<img class="article-cover" src="{{ page.image | relative_url | escape }}" decoding="async" alt="{{ page.image_alt | default: page.title | escape }}">{% endif %}{% endif %}{% if page.image_caption and page.image_caption != '' %}<figcaption class="meta muted">{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
-{% if page.spoiler %}<details class="spoiler"><summary>Contains spoilers — reveal review</summary>{% endif %}
+{% if page.spoiler %}<details class="spoiler"><summary>CONTAINS SPOILERS - REVEAL REVIEW</summary>{% endif %}
 {% if page.summary and page.summary != '' %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}<div class="article-body">{{ content }}</div>
 {% if page.spoiler %}</details>{% endif %}
 {% if page.sample %}<p class="demo-note">Sample review and rating for the prototype.</p>{% endif %}
