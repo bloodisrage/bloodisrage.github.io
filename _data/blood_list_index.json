@@ -1,12 +1,4 @@
 {
   "version": 2,
-  "lists": [
-    {
-      "id": "bd3764d8-b1e3-4d13-a906-ab87cc3245db",
-      "title": "test list",
-      "ranked": true,
-      "updated": "2026-12-03T21:22:57.261Z",
-      "entryCount": 3
-    }
-  ]
+  "lists": []
 }
