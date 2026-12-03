@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-PnOws8cTulUz8ltxSnNltBcxmqLX9knvd7MDEYWm9q4=' 'sha256-AdMdVor4u3ZzNuNQbFuMPhFZKZ7zRYqvr6BEZUu358Q=' 'sha256-/f2ZCp5xvxQLApN6cYLJLnkGdLlcqXEm5mF+JnVVpQ8='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-PnOws8cTulUz8ltxSnNltBcxmqLX9knvd7MDEYWm9q4=' 'sha256-AdMdVor4u3ZzNuNQbFuMPhFZKZ7zRYqvr6BEZUu358Q=' 'sha256-FZMdGz1rUNkH+zLV+t0bXuiO7WTjfHnqViQ8mRMRUbc='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="BLOODARCHIVE — independent film criticism, reviews and cinema worth talking about.">
 <link rel="alternate" type="application/rss+xml" title="BLOODARCHIVE" href="{{ '/feed.xml' | relative_url }}">
@@ -25,7 +25,7 @@
 
 <link rel="icon" href="{{ '/assets/blood-favicon.png' | relative_url }}" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="{{ '/assets/blood-apple-touch.png' | relative_url }}" sizes="180x180">
-<!-- BLOODARCHIVE 3.7: branding -->
+<!-- BLOODARCHIVE 3.7.2: branding and About cleanup -->
 <script>if(!location.hash || ['#entry','#menu'].includes(location.hash))document.documentElement.classList.add('entry-active');</script>
 <style>
 /* BLOODARCHIVE 2.9 / simplified archive */
@@ -87,7 +87,7 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 </div>
 <article id="article-view" class="article hidden"></article>
 <section id="lists-view" class="lists-page hidden" aria-label="Custom film lists"><div id="lists-content" aria-live="polite"></div></section>
-<section id="about-view" class="about-page hidden"><div class="eyebrow accent">About</div><h1>BLOODARCHIVE</h1><p>An independent, personal film journal. A place for written reviews, reconsiderations, and the occasional obsession with a film that won't leave my head.</p><p>From monster movies and horror to everything in between, the aim is simple: write about cinema honestly, without pretending that taste is universal.</p><p id="archive-stats" class="meta"></p><p><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p><p id="about-sample-note" class="demo-note">Some reviews and ratings are sample content for the website prototype.</p><a class="button secondary" href="#home">Browse reviews <span aria-hidden="true">→</span></a></section>
+<section id="about-view" class="about-page hidden"><div class="eyebrow accent">About</div><h1>BLOODARCHIVE</h1><p>An independent, personal film journal. A place for written reviews, reconsiderations, and the occasional obsession with a film that won't leave my head.</p><p>From monster movies and horror to everything in between, the aim is simple: write about cinema honestly, without pretending that taste is universal.</p><p><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p><p id="about-sample-note" class="demo-note">Some reviews and ratings are sample content for the website prototype.</p><a class="button secondary" href="#home">Browse reviews <span aria-hidden="true">→</span></a></section>
 <noscript><p>You can read reviews without JavaScript. Enable it for search, sorting and lists.</p></noscript>
 </main>
 <footer class="wrap footer"><span>© <span id="year">{{ site.time | date: '%Y' }}</span> BLOODARCHIVE</span><span>Independent film criticism</span><span id="sample-status">Sample content</span></footer>
@@ -160,7 +160,7 @@ const newest=(a,b)=>b.published.localeCompare(a.published)||String(b.createdAt||
 const groups=new Map();
 for(const r of reviews){const key=filmKey(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
 for(const history of groups.values())history.sort(newest);
-const films=[...groups.values()].map(history=>history[0]);$('archive-stats').textContent=[...groups.values()].filter(h=>h.some(r=>!r.sample)).length+' films · '+reviews.filter(r=>!r.sample).length+' reviews';
+const films=[...groups.values()].map(history=>history[0]);
 function historyNav(r){const history=groups.get(filmKey(r)),i=history.indexOf(r);if(history.length<2)return '';const newer=history[i-1],older=history[i+1];return `<nav class="review-history" aria-label="Review history"><div class="history-heading">Review ${history.length-i} of ${history.length}</div><div class="history-links">${older?`<a href="${routeFor(older)}">← Older review</a>`:'<span></span>'}${newer?`<a href="${routeFor(newer)}">Newer review →</a>`:'<span></span>'}</div><div class="history-dates">${history.map((v,index)=>`<a href="${routeFor(v)}"${v.id===r.id?' aria-current="page"':''}>${esc(dateLabel(v.published))} · ${v.rewatch?'Rewatch':'Review'} ${history.length-index} · ${esc(v.rating)}/5</a>`).join('')}</div></nav>`;}
 const search=$('search-input'),genre=$('genre-filter'),sort=$('sort-filter');
 const PAGE_SIZE=60,STATE='bloodarchive-browse-v1';let archivePage=1,restoreScroll=null;
