@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-KNp4g+U5mcLuAiChfLbST1UNM8M/P/IaDZ7pZ0ZcEeo='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} [{{ page.year | escape }}] — BLOODARCHIVE</title>
-{% capture share_title %}{{ page.title }} [{{ page.year }}] — BLOODARCHIVE{% endcapture %}
-{% capture share_description %}{% if page.spoiler %}A film review of {{ page.title }} on BLOODARCHIVE. Contains spoilers.{% elsif page.summary and page.summary != '' %}{{ page.summary | strip_html | strip_newlines | truncate: 200 }}{% else %}An independent film review of {{ page.title }} on BLOODARCHIVE.{% endif %}{% endcapture %}
+<title>{{ page.title | escape }} [{{ page.year | escape }}] — BLOODISRAGE</title>
+{% capture share_title %}{{ page.title }} [{{ page.year }}] — BLOODISRAGE{% endcapture %}
+{% capture share_description %}{% if page.spoiler %}A film review of {{ page.title }} on BLOODISRAGE. Contains spoilers.{% elsif page.summary and page.summary != '' %}{{ page.summary | strip_html | strip_newlines | truncate: 200 }}{% else %}An independent film review of {{ page.title }} on BLOODISRAGE.{% endif %}{% endcapture %}
 {% assign share_image = '/assets/social-card.png' | absolute_url %}
 {% assign default_share_image = true %}
 {% unless page.spoiler %}{% if page.image and page.image != '' %}{% assign image_prefix = page.image | slice: 0, 7 %}{% assign image_https = page.image | slice: 0, 8 %}{% if image_prefix == 'images/' %}{% assign share_image = page.image | absolute_url %}{% assign default_share_image = false %}{% elsif image_https == 'https://' %}{% assign share_image = page.image %}{% assign default_share_image = false %}{% endif %}{% endif %}{% endunless %}
 <meta name="description" content="{{ share_description | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
 {% if page.sample %}<meta name="robots" content="noindex, follow">{% endif %}
-<meta property="og:site_name" content="BLOODARCHIVE">
+<meta property="og:site_name" content="BLOODISRAGE">
 <meta property="og:title" content="{{ share_title | strip | escape }}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
 <meta property="og:description" content="{{ share_description | strip | escape }}">
 <meta property="og:image" content="{{ share_image | escape }}">
-{% if default_share_image %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOODARCHIVE — independent film criticism">{% else %}<meta property="og:image:alt" content="Cover for {{ page.title | escape }}">{% endif %}
+{% if default_share_image %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOODISRAGE — personal film journal">{% else %}<meta property="og:image:alt" content="Cover for {{ page.title | escape }}">{% endif %}
 {% if page.review_date and page.review_date != '' %}<meta property="article:published_time" content="{{ page.review_date | date_to_xmlschema }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ share_title | strip | escape }}">
@@ -25,7 +25,7 @@
 <link rel="icon" href="{{ '/assets/blood-favicon.png' | relative_url }}" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="{{ '/assets/blood-apple-touch.png' | relative_url }}" sizes="180x180">
 <script></script><style>
-/* BLOODARCHIVE 2.9 / simplified archive */
+/* BLOODISRAGE 2.9 / simplified archive */
 :root{color-scheme:light;--bg:#fdfdfc;--ink:#151515;--muted:#686663;--line:#151515;--accent:#b52930;--mono:"Courier New",Courier,monospace;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--mono);min-height:100vh;display:flex;flex-direction:column}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.hidden{display:none!important}.wrap{width:min(900px,calc(100% - 48px));margin-inline:auto}.skip{position:absolute;top:-100px;left:12px;background:var(--ink);color:white;padding:10px;z-index:2}.skip:focus{top:12px}
 .masthead{width:100%;text-align:center}.brand-row{width:100%;display:flex;flex-direction:column;align-items:center}.brand{display:block;width:100%;font-family:var(--mono);font-weight:700;font-size:clamp(36px,4.2vw,50px);line-height:1.05;letter-spacing:.04em;color:var(--accent);padding:27px 16px 14px}.brand:hover{color:#86171d}.nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 26px;padding:8px 16px 0;font-size:clamp(13px,1.6vw,18px);text-transform:uppercase;line-height:1.4}.nav a{padding:3px 0}.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.home-mode .nav a[aria-current=page]{text-decoration:none}
@@ -77,7 +77,7 @@ html:not(.entry-active) .entrance-wordmark{transform:translateY(-12px);opacity:0
 {% if page.spoiler %}</details>{% endif %}
 {% if page.sample %}<p class="demo-note">Sample review and rating for the prototype.</p>{% endif %}
 <div class="article-foot"><a class="button" href="{{ '/' | relative_url }}#home">Back to the archive ←</a> <button class="text-button" type="button" id="copy-link">Copy review link</button><p class="meta" id="copy-status" role="status"></p></div>
-</article></main><footer class="wrap footer">© {{ site.time | date: '%Y' }} BLOODARCHIVE</footer></div>
+</article></main><footer class="wrap footer">© {{ site.time | date: '%Y' }} BLOODISRAGE</footer></div>
 {% capture history_json %}[{% for r in site.reviews %}{"url":{{ r.url | relative_url | jsonify }},"title":{{ r.title | jsonify }},"year":{{ r.year | jsonify }},"film_id":{{ r.film_id | default: '' | jsonify }},"date":{{ r.review_date | date: '%Y-%m-%d' | jsonify }},"created":{{ r.created_at | default: '' | jsonify }},"rating":{{ r.rating | jsonify }},"rewatch":{{ r.rewatch | default: false | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endcapture %}
 <div id="history-data" hidden>{{ history_json | escape }}</div><div id="current-url" hidden>{{ page.url | relative_url | escape }}</div>
 <script>
